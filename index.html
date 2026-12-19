@@ -4,248 +4,631 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Give exam</title>
+    <title>Give Exam</title>
     <link rel="shortcut icon" type="image/png" href="logo.png">
     <style>
+        :root {
+            --ink: #172033;
+            --muted: #68738a;
+            --primary: #6558d9;
+            --primary-dark: #5044bc;
+            --accent: #f59e0b;
+            --surface: rgba(255, 255, 255, 0.94);
+            --line: #e8eaf2;
+            --success: #16856b;
+        }
 
-    body 
-    {
-    background-image: url('img1.jpg');
-    background-repeat: no-repeat;
-    background-attachment: fixed; 
-    background-size: 100% 100%;
-    
-    }
+        * {
+            box-sizing: border-box;
+        }
 
-    #stopwatch-container {
-    width: 80%;
-    margin: 6% auto;
-    padding: 5% 0;
-    color: #e7eafb;
-    text-align: center;
-    background-color: #202020;
-    box-shadow: 1px 0px 4px 2px #9c9a9a;
-    border-radius: 20px;
-   }
- 
-   #stopwatch {
-    font-size: 20px;
-    margin-bottom: 10px;
-   }
-   .st1
-   {
-    color: red;
-   }
+        body {
+            min-height: 100vh;
+            margin: 0;
+            font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--ink);
+            background:
+                linear-gradient(135deg, rgba(244, 247, 255, 0.94), rgba(238, 240, 255, 0.88)),
+                url("img1.jpg") center / cover fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(101, 88, 217, 0.13), transparent 24rem),
+                radial-gradient(circle at 88% 82%, rgba(245, 158, 11, 0.10), transparent 22rem);
+        }
+
+        .page-shell {
+            width: min(1120px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), #8c7cf0);
+            box-shadow: 0 10px 24px rgba(101, 88, 217, 0.24);
+            font-size: 20px;
+        }
+
+        .download-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 15px;
+            border: 1px solid rgba(101, 88, 217, 0.14);
+            border-radius: 12px;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.82);
+            box-shadow: 0 8px 22px rgba(51, 55, 82, 0.06);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 750;
+            transition: 180ms ease;
+        }
+
+        .download-link:hover {
+            transform: translateY(-2px);
+            border-color: rgba(101, 88, 217, 0.28);
+            box-shadow: 0 12px 26px rgba(51, 55, 82, 0.10);
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .eyebrow {
+            margin: 0 0 8px;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 850;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 720px;
+            margin: 0;
+            font-size: clamp(34px, 5vw, 58px);
+            line-height: 1.02;
+            letter-spacing: -0.055em;
+        }
+
+        .hero-meta {
+            min-width: 165px;
+            padding: 16px 18px;
+            border: 1px solid rgba(101, 88, 217, 0.12);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-meta strong,
+        .hero-meta span {
+            display: block;
+        }
+
+        .hero-meta strong {
+            margin-bottom: 3px;
+            font-size: 21px;
+        }
+
+        .hero-meta span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .exam-card {
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 24px;
+            background: var(--surface);
+            box-shadow: 0 24px 70px rgba(44, 49, 82, 0.16);
+            backdrop-filter: blur(16px);
+        }
+
+        .exam-toolbar {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .exam-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .exam-title-icon {
+            display: grid;
+            width: 38px;
+            height: 38px;
+            place-items: center;
+            border-radius: 11px;
+            color: var(--primary);
+            background: #efedff;
+            font-weight: 900;
+        }
+
+        .exam-title strong,
+        .exam-title span {
+            display: block;
+        }
+
+        .exam-title strong {
+            font-size: 15px;
+        }
+
+        .exam-title span {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .timer-wrap {
+            text-align: right;
+        }
+
+        .timer-label {
+            display: block;
+            margin-bottom: 3px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+        }
+
+        #stopwatch {
+            min-width: 116px;
+            color: var(--primary-dark);
+            font-size: 26px;
+            font-variant-numeric: tabular-nums;
+            font-weight: 850;
+            letter-spacing: -0.04em;
+        }
+
+        .exam-body {
+            padding: 24px;
+        }
+
+        .exam-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            min-height: 44px;
+            border: 0;
+            border-radius: 12px;
+            padding: 0 17px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 180ms ease;
+        }
+
+        #start-btn {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 10px 22px rgba(101, 88, 217, 0.22);
+        }
+
+        #start-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            background: var(--primary-dark);
+        }
+
+        #end-btn {
+            color: #a34040;
+            background: #fff0f0;
+        }
+
+        #end-btn:hover {
+            background: #ffe4e4;
+        }
+
+        #btn1 {
+            color: white;
+            background: var(--success);
+        }
+
+        button:disabled {
+            cursor: not-allowed !important;
+            opacity: 0.48;
+            box-shadow: none;
+        }
+
+        .questions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .question {
+            min-width: 0;
+            padding: 16px;
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: #fbfbfd;
+            transition: 180ms ease;
+        }
+
+        .question:focus-within {
+            border-color: rgba(101, 88, 217, 0.48);
+            background: white;
+            box-shadow: 0 8px 20px rgba(101, 88, 217, 0.08);
+        }
+
+        .question-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .question-number {
+            display: grid;
+            flex: 0 0 28px;
+            width: 28px;
+            height: 28px;
+            place-items: center;
+            border-radius: 8px;
+            color: var(--primary);
+            background: #efedff;
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .question p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 750;
+            line-height: 1.35;
+        }
+
+        input {
+            width: 100%;
+            height: 44px;
+            border: 1px solid #dfe2ec;
+            border-radius: 10px;
+            outline: none;
+            padding: 0 12px;
+            color: var(--ink);
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 180ms ease;
+        }
+
+        input::placeholder {
+            color: #a1a7b5;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(101, 88, 217, 0.11);
+        }
+
+        .result {
+            display: flex;
+            align-items: center;
+            min-height: 48px;
+            margin-top: 16px;
+            border: 1px dashed #dfe2ec;
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: var(--muted);
+            background: #fbfbfd;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .result.success {
+            border-style: solid;
+            border-color: rgba(22, 133, 107, 0.24);
+            color: #12644f;
+            background: #effaf6;
+        }
+
+        @media (max-width: 760px) {
+            .page-shell {
+                width: min(100% - 20px, 1120px);
+                padding-top: 16px;
+            }
+
+            .topbar {
+                margin-bottom: 18px;
+            }
+
+            .download-link {
+                padding: 10px 12px;
+            }
+
+            .download-link span {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .hero-meta {
+                display: flex;
+                align-items: baseline;
+                gap: 8px;
+            }
+
+            .exam-toolbar {
+                grid-template-columns: 1fr auto;
+                padding: 16px;
+            }
+
+            .exam-body {
+                padding: 16px;
+            }
+
+            .questions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 430px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .exam-actions button {
+                flex: 1 1 auto;
+            }
+
+            #stopwatch {
+                min-width: 96px;
+                font-size: 22px;
+            }
+        }
     </style>
 </head>
 <body>
     <audio src="clapmusic.wav" id="music1" controls hidden></audio>
-    <center><h1>Welcome to <em>Give exam</em> website.Qualify exam and earn certificate.</h1>
-        <h3 class="st1">Note:Download instruction first then give exam.</h3>
-        <a href="instruction.txt" download>download instruction</a>
-    <div id="stopwatch-container">
-        <h1>Stopwatch for checking time</h1>
-        <div id="stopwatch">00:00:00</div>
-        <button onclick="start(true)" id="start-btn" >Start exam</button>
-        <br>
-        <br>
-        <p id="p1">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 1 ans" id="inp1">
-        <br>
-        <br>
-        <p id="p2">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 2 ans" id="inp2">
-        <br>
-        <br>
-        <p id="p3">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 3 ans" id="inp3">
-        <br>
-        <br>
-        <p id="p4">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 4 ans" id="inp4">
-        <br>
-        <br>
-        <p id="p5">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 5 ans" id="inp5">
-        <br>
-        <br>
-        <p id="p6">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 6 ans" id="inp6">
-        <br>
-        <br>
-        <p id="p7">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 7 ans" id="inp7">
-        <br>
-        <br>
-        <p id="p8">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 8 ans" id="inp8">
-        <br>
-        <br>
-        <p id="p9">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 9 ans" id="inp9">
-        <br>
-        <br>
-        <p id="p10">Your question will appear here after pressing start button</p>
-        <input type="text" placeholder="enter question no 10 ans" id="inp10">
-        <br>
-        <br>
-        <button onclick="pause()" >End exam</button>
-        <button disabled id="btn1" style="cursor: not-allowed;" onclick="fun1()">download certificate</button>
-        <br>
-        <br>
-        <p id="p11">your result will appear here</p>
-    </div>
-    
-</center>
+    <main class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">✓</div>
+                Give Exam
+            </div>
+            <a class="download-link" href="instruction.txt" download>
+                <span aria-hidden="true">↓</span>
+                <span>Instructions</span>
+            </a>
+        </header>
+
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">Practice assessment</p>
+                <h1 id="page-title">Quick math challenge</h1>
+            </div>
+            <div class="hero-meta">
+                <strong>10 questions</strong>
+                <span>Complete within 10 min</span>
+            </div>
+        </section>
+
+        <section class="exam-card" aria-label="Exam">
+            <div class="exam-toolbar">
+                <div class="exam-title">
+                    <div class="exam-title-icon" aria-hidden="true">A</div>
+                    <div>
+                        <strong>Arithmetic test</strong>
+                        <span>Answer all questions</span>
+                    </div>
+                </div>
+                <div class="timer-wrap">
+                    <span class="timer-label">Elapsed time</span>
+                    <div id="stopwatch" aria-live="polite">00:00:00</div>
+                </div>
+            </div>
+
+            <div class="exam-body">
+                <div class="exam-actions">
+                    <button type="button" onclick="start(true)" id="start-btn">Start exam</button>
+                    <button type="button" onclick="pause()" id="end-btn">End exam</button>
+                    <button type="button" disabled id="btn1" onclick="fun1()">Download certificate</button>
+                </div>
+
+                <div class="questions-grid">
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">01</span><p id="p1">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp1">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">02</span><p id="p2">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp2">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">03</span><p id="p3">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp3">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">04</span><p id="p4">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp4">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">05</span><p id="p5">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp5">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">06</span><p id="p6">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp6">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">07</span><p id="p7">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp7">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">08</span><p id="p8">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp8">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">09</span><p id="p9">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp9">
+                    </article>
+                    <article class="question">
+                        <div class="question-head"><span class="question-number">10</span><p id="p10">Press Start exam to begin</p></div>
+                        <input type="text" inputmode="numeric" placeholder="Enter your answer" id="inp10">
+                    </article>
+                </div>
+
+                <div class="result" id="p11" aria-live="polite">Your result will appear here</div>
+            </div>
+        </section>
+    </main>
+
     <script type="text/javascript">
-    document.addEventListener('contextmenu', event => event.preventDefault());//this will disable left click  
-    var stopwatch = document.getElementById("stopwatch");
-    var startBtn = document.getElementById("start-btn");
-    var timeoutId = null;
-    var ms = 0;
-    var sec = 0;
-     var min = 0;
- 
-/* function to start stopwatch */
-   function start(flag) 
-   {
+        document.addEventListener("contextmenu", event => event.preventDefault());
 
-    document.getElementById("p1").innerHTML="what is 5+6";
-    document.getElementById("p2").innerHTML="what is 6+6";
-    document.getElementById("p3").innerHTML="what is 6+7";
-    document.getElementById("p4").innerHTML="what is 7+7";
-    document.getElementById("p5").innerHTML="what is 7+8";
-    document.getElementById("p6").innerHTML="what is 8+8";
-    document.getElementById("p7").innerHTML="what is 8+9";
-    document.getElementById("p8").innerHTML="what is 9+9";
-    document.getElementById("p9").innerHTML="what is 9+10";
-    document.getElementById("p10").innerHTML="what is 10+11";
-    if (flag) {
-        startBtn.disabled = true;
-    }
- 
-    timeoutId = setTimeout(function() {
-        ms = parseInt(ms);
-        sec = parseInt(sec);
-        min = parseInt(min);
- 
-        ms++;
- 
-        if (ms == 100) {
-            sec = sec + 1;
-            ms = 0;
-        }
-        if (sec == 60) {
-            min = min + 1;
-            sec = 0;
-        }
-        if (ms < 10) {
-            ms = '0' + ms;
-        }
-        if (sec < 10) {
-            sec = '0' + sec;
-        }
-        if (min < 10) {
-            min = '0' + min;
-        }
- 
-        stopwatch.innerHTML = min + ':' + sec + ':' + ms;
- 
-        // calling start() function recursivly to continue stopwatch
-        start();
- 
-    }, 10); // setTimeout delay time 10 milliseconds
-}
- 
-/* function to pause stopwatch */
-function pause() {
-    
-    clearTimeout(timeoutId);
-    startBtn.disabled = true;
+        var stopwatch = document.getElementById("stopwatch");
+        var startBtn = document.getElementById("start-btn");
+        var timeoutId = null;
+        var ms = 0;
+        var sec = 0;
+        var min = 0;
+        var isStarted = false;
 
-    var a=document.getElementById("inp1").value;
-    var b=document.getElementById("inp2").value;
-    var c=document.getElementById("inp3").value;
-    var d=document.getElementById("inp4").value;
-    var e=document.getElementById("inp5").value;
-    var f=document.getElementById("inp6").value;
-    var g=document.getElementById("inp7").value;
-    var h=document.getElementById("inp8").value;
-    var i=document.getElementById("inp9").value;
-    var j=document.getElementById("inp10").value;
+        function start(flag) {
+            var questions = [
+                "What is 5 + 6?",
+                "What is 6 + 6?",
+                "What is 6 + 7?",
+                "What is 7 + 7?",
+                "What is 7 + 8?",
+                "What is 8 + 8?",
+                "What is 8 + 9?",
+                "What is 9 + 9?",
+                "What is 9 + 10?",
+                "What is 10 + 11?"
+            ];
 
-    var k=document.getElementById("stopwatch").innerHTML;
-   var m=k.split(":");
-   if (parseInt(m[0])<=10)
-   {
-    const l = ["11", "12", "13",'14','15','16','17','18','19','21'];
-    var s=0;
-    for(let i=0;i<10;i++)
-    {
-      if(l[i]==a || l[i]==b || l[i]==c || l[i]==d || l[i]==e || l[i]==f || l[i]==g || l[i]==h || l[i]==i || l[i]==j )
-      {
-        s=s+1;
-      }
-    }
-    if(l[9]==j)
-    {
-        s=s+1;
-    }
-    else
-    {
-        s=s;
-    }
-    if(s<5)
-    {
-        alert("your are not eligible for certificate")
-    }
-    else{
-        var n;
-        if(s==5)
-        {
-            n='g5';
+            questions.forEach(function(question, index) {
+                document.getElementById("p" + (index + 1)).innerHTML = question;
+            });
+
+            if (flag) {
+                isStarted = true;
+                startBtn.disabled = true;
+            }
+
+            timeoutId = setTimeout(function() {
+                ms = parseInt(ms);
+                sec = parseInt(sec);
+                min = parseInt(min);
+                ms++;
+
+                if (ms == 100) {
+                    sec++;
+                    ms = 0;
+                }
+                if (sec == 60) {
+                    min++;
+                    sec = 0;
+                }
+
+                stopwatch.innerHTML =
+                    (min < 10 ? "0" + min : min) + ":" +
+                    (sec < 10 ? "0" + sec : sec) + ":" +
+                    (ms < 10 ? "0" + ms : ms);
+
+                start();
+            }, 10);
         }
-        else if(s==6)
-        {
-            n='h111';
+
+        function pause() {
+            if (!isStarted) {
+                alert("Please start the exam first.");
+                return;
+            }
+
+            clearTimeout(timeoutId);
+            startBtn.disabled = true;
+
+            var answers = [];
+            for (var index = 1; index <= 10; index++) {
+                answers.push(document.getElementById("inp" + index).value.trim());
+            }
+
+            var timeValue = stopwatch.innerHTML;
+            var timeParts = timeValue.split(":");
+            var elapsedMinutes = parseInt(timeParts[0]);
+
+            if (elapsedMinutes <= 10) {
+                var correctAnswers = ["11", "12", "13", "14", "15", "16", "17", "18", "19", "21"];
+                var score = 0;
+
+                answers.forEach(function(answer, index) {
+                    if (answer === correctAnswers[index]) {
+                        score++;
+                    }
+                });
+
+                var result = document.getElementById("p11");
+                if (score < 5) {
+                    result.className = "result";
+                    result.innerHTML = "Time taken: " + timeValue + " &nbsp;·&nbsp; Score: " + score + "/10";
+                    alert("You are not eligible for a certificate.");
+                } else {
+                    var codes = ["g5", "h111", "ao1", "a31", "m05", "ki3"];
+                    var code = codes[score - 5];
+                    result.className = "result success";
+                    result.innerHTML = "Time taken: " + timeValue + " &nbsp;·&nbsp; Score: " + score + "/10 &nbsp;·&nbsp; Code: " + code;
+                    document.getElementById("btn1").disabled = false;
+                }
+            } else {
+                alert("You have exceeded the time limit.");
+            }
         }
-        else if(s==7)
-        {
-            n='ao1';
+
+        function fun1() {
+            alert("Congratulations! You can download your certificate now.");
+            document.getElementById("music1").play();
+            window.open("certificate.html");
         }
-        else if(s==8)
-        {
-            n='a31';
-        }
-        else if(s==9)
-        {
-             n='m05'
-        }
-        else if(s==10)
-        {
-            n='ki3';
-        }
-        else
-        {
-            console.log("developer fault");
-        }
-   document.getElementById("p11").innerHTML="time taken: "+k+"  "+"your code: "+n;
-   document.getElementById("btn1").disabled = false;
-   document.getElementById("btn1").style.cursor ="pointer";
-   }
-}
-else
-{
-    alert("you have exceed the time limit");
-}
-}
- function fun1()
- {
-    alert("🎊congratulation! you can download certificate now.")
-    var mu=document.getElementById("music1");
-    mu.play()
-    window.open("certificate.html")
- }
     </script>
 </body>
 </html>
