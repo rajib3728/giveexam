@@ -4,143 +4,606 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Give exam</title>
-     <link rel="shortcut icon" type="image/png" href="logo.png">
+    <title>Certificate | Give Exam</title>
+    <link rel="shortcut icon" type="image/png" href="logo.png">
     <style>
-        #container
-        {
-            margin-top: 30px;
-            width:80%;
-            height:50%;
-            background-color: whitesmoke;
-            border: 5px solid black;
-            padding-bottom: 150px;
+        :root {
+            --ink: #172033;
+            --muted: #6d7588;
+            --primary: #6558d9;
+            --primary-dark: #5044bc;
+            --gold: #c99532;
+            --line: #e7e9f1;
+            --surface: #ffffff;
         }
-        #p1
-        {
-            color:red;
+
+        * {
+            box-sizing: border-box;
         }
-    body 
-    {
-    background-image: url('img1.jpg');
-    background-repeat: no-repeat;
-    background-attachment: fixed; 
-    background-size: 100% 100%;
-    
-  }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background:
+                linear-gradient(135deg, rgba(244, 247, 255, 0.96), rgba(238, 240, 255, 0.92)),
+                url("img1.jpg") center / cover fixed;
+        }
+
+        .page-shell {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 28px 0 48px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 17px;
+            font-weight: 850;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-mark {
+            display: grid;
+            width: 42px;
+            height: 42px;
+            place-items: center;
+            border-radius: 13px;
+            color: white;
+            background: linear-gradient(135deg, var(--primary), #8c7cf0);
+            box-shadow: 0 10px 24px rgba(101, 88, 217, 0.24);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 42px;
+            border: 1px solid rgba(101, 88, 217, 0.14);
+            border-radius: 12px;
+            padding: 0 14px;
+            color: var(--primary-dark);
+            background: rgba(255, 255, 255, 0.82);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .certificate-layout {
+            display: grid;
+            grid-template-columns: 280px minmax(0, 1fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .details-card {
+            position: sticky;
+            top: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 20px;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 0 18px 50px rgba(44, 49, 82, 0.12);
+        }
+
+        .details-card h1 {
+            margin: 0 0 6px;
+            font-size: 23px;
+            letter-spacing: -0.035em;
+        }
+
+        .details-card > p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .field {
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            margin-bottom: 7px;
+            color: #50596d;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        input {
+            width: 100%;
+            height: 46px;
+            border: 1px solid #dde1ec;
+            border-radius: 11px;
+            outline: none;
+            padding: 0 12px;
+            color: var(--ink);
+            background: white;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 180ms ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(101, 88, 217, 0.11);
+        }
+
+        .actions {
+            display: grid;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        button {
+            min-height: 46px;
+            border: 0;
+            border-radius: 11px;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 850;
+            cursor: pointer;
+            transition: 180ms ease;
+        }
+
+        #submit-btn {
+            color: white;
+            background: var(--primary);
+            box-shadow: 0 10px 22px rgba(101, 88, 217, 0.20);
+        }
+
+        #submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        #download-btn {
+            color: white;
+            background: #16856b;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+            opacity: 0.48;
+            box-shadow: none;
+        }
+
+        .preview-shell {
+            min-width: 0;
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            border-radius: 20px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.78);
+            box-shadow: 0 18px 50px rgba(44, 49, 82, 0.12);
+        }
+
+        .preview-label {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2px 12px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        #container {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 1.414 / 1;
+            border: 1px solid #dcd9cb;
+            padding: 18px;
+            background: #fffdf7;
+            box-shadow: 0 12px 35px rgba(50, 51, 68, 0.10);
+        }
+
+        .certificate {
+            position: relative;
+            height: 100%;
+            border: 2px solid #d5b66d;
+            padding: clamp(20px, 4vw, 44px);
+            text-align: center;
+            background:
+                radial-gradient(circle at 50% -20%, rgba(197, 151, 62, 0.12), transparent 38%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.98), #fffdf7);
+        }
+
+        .certificate::before,
+        .certificate::after {
+            content: "";
+            position: absolute;
+            width: 62px;
+            height: 62px;
+            border-color: var(--gold);
+        }
+
+        .certificate::before {
+            top: 9px;
+            left: 9px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+
+        .certificate::after {
+            right: 9px;
+            bottom: 9px;
+            border-right: 2px solid;
+            border-bottom: 2px solid;
+        }
+
+        .cert-kicker {
+            margin: 0 0 8px;
+            color: var(--gold);
+            font-size: clamp(9px, 1.3vw, 13px);
+            font-weight: 850;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        .certificate h1 {
+            margin: 0;
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(24px, 4.2vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .congrats {
+            width: clamp(42px, 8vw, 72px);
+            height: clamp(42px, 8vw, 72px);
+            margin: 10px auto 4px;
+            object-fit: contain;
+        }
+
+        .recipient-label {
+            margin: 2px 0 2px;
+            color: var(--muted);
+            font-size: clamp(9px, 1.2vw, 12px);
+            font-weight: 750;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        #p1 {
+            min-height: clamp(28px, 4vw, 48px);
+            margin: 2px 0 8px;
+            color: var(--primary-dark);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(21px, 3.5vw, 40px);
+            font-weight: 700;
+        }
+
+        .award-text {
+            max-width: 620px;
+            margin: 0 auto;
+            color: #5d6474;
+            font-size: clamp(8px, 1.15vw, 12px);
+            line-height: 1.55;
+        }
+
+        .award-details {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: clamp(8px, 2vw, 24px);
+            margin-top: clamp(8px, 2vw, 18px);
+        }
+
+        .detail {
+            min-width: clamp(100px, 20vw, 180px);
+            border-top: 1px solid #d9d6c9;
+            padding-top: 7px;
+        }
+
+        .detail span,
+        .detail strong {
+            display: block;
+        }
+
+        .detail span {
+            color: var(--muted);
+            font-size: clamp(7px, 1vw, 10px);
+            font-weight: 850;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .detail strong {
+            margin-top: 4px;
+            color: var(--ink);
+            font-size: clamp(9px, 1.3vw, 13px);
+        }
+
+        .certificate-footer {
+            position: absolute;
+            right: clamp(22px, 4vw, 44px);
+            bottom: clamp(18px, 3vw, 34px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .certificate-footer img {
+            width: clamp(42px, 8vw, 78px);
+            height: clamp(42px, 8vw, 78px);
+        }
+
+        .certificate-footer span {
+            display: block;
+            color: var(--muted);
+            font-size: clamp(7px, 1vw, 10px);
+        }
+
+        .certificate-footer strong {
+            display: block;
+            margin-top: 3px;
+            color: var(--primary-dark);
+            font-size: clamp(9px, 1.2vw, 12px);
+        }
+
+        @media (max-width: 820px) {
+            .certificate-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .details-card {
+                position: static;
+            }
+
+            .preview-shell {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .page-shell {
+                width: min(100% - 20px, 1180px);
+                padding-top: 16px;
+            }
+
+            .topbar {
+                margin-bottom: 14px;
+            }
+
+            .back-link {
+                min-height: 40px;
+                padding: 0 11px;
+            }
+
+            .preview-shell,
+            .details-card {
+                border-radius: 16px;
+            }
+
+            .preview-shell {
+                padding: 10px;
+            }
+
+            #container {
+                min-height: 350px;
+                aspect-ratio: auto;
+                padding: 8px;
+            }
+
+            .certificate {
+                padding: 24px 14px;
+            }
+
+            .certificate-footer {
+                right: 18px;
+                bottom: 14px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+
+            body {
+                background: white;
+            }
+
+            body > .page-shell {
+                display: none;
+            }
+
+            #container {
+                width: 277mm;
+                height: 190mm;
+                aspect-ratio: auto;
+                margin: 0;
+                box-shadow: none;
+            }
+
+            .certificate {
+                padding: 20mm;
+            }
+        }
     </style>
 </head>
 <body>
-  <center>
-    <h1>Provide this information for generation of certificate</h1>
-    <input type="text" id="inp1" placeholder="Enter your name" required>
-    <input type="text" id="inp2" placeholder="Please enter given code" required>
-    <button onclick="fun2()" style="color: yellow;background-color: black;cursor: pointer;">submit</button>
-    <button onclick="fun1('container')" disabled id="btn1" style="color: yellow;background-color: grey;cursor:not-allowed;">Download certificate</button>
-    <h3>Certificate preview</h3>
-    <div id="container">
-        <center>
-            <div class="contaner1">
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-                <br>
-            <h1>✨✨Hurrah! you have earned it✨✨</h1>
-        <img src="cong.png" height="100px",width="200px">
-        <h2 id="p1"></h2> 
-        <p>This Certificate is awarded to you for successful complition this exam.This exam is conducted by <em>GIVE EXAM</em> website.
-            Your score details is given below.You can earn this cerificate if your score is 50% or more.
-        </p> 
-        <h3 style="color:red;">Your score:</h3>
-        <h4 id="h12"></h4>
-        <h3 style="color:red;">Current time:</h3>
-        <h4 id="h14"></h4>
-        <p style="color: blue;">Awarded by:Give exam</p>
-        <br>
-        <br>
-        <img src="qrcode.png" width="200px" height="200px" style="margin-left: 550px;" alt="scan it">
-        <h5 style="margin-left: 560px;">Scan it</h5>
-    </div>
-       </center> 
-    </div>
-    
-</center>
+    <main class="page-shell">
+        <header class="topbar">
+            <div class="brand">
+                <div class="brand-mark" aria-hidden="true">✓</div>
+                Give Exam
+            </div>
+            <a class="back-link" href="index.html">← <span>Back to exam</span></a>
+        </header>
+
+        <div class="certificate-layout">
+            <aside class="details-card" aria-labelledby="details-title">
+                <h1 id="details-title">Certificate details</h1>
+                <p>Add the name and exam code shown after completing the assessment.</p>
+
+                <div class="field">
+                    <label for="inp1">Full name</label>
+                    <input type="text" id="inp1" placeholder="Enter your name" autocomplete="name">
+                </div>
+                <div class="field">
+                    <label for="inp2">Certificate code</label>
+                    <input type="text" id="inp2" placeholder="Enter the given code" autocapitalize="none">
+                </div>
+
+                <div class="actions">
+                    <button type="button" onclick="fun2()" id="submit-btn">Generate certificate</button>
+                    <button type="button" onclick="fun1('container')" disabled id="download-btn">Download / Print</button>
+                </div>
+            </aside>
+
+            <section class="preview-shell" aria-label="Certificate preview">
+                <div class="preview-label">
+                    <span>Certificate preview</span>
+                    <span>A4 · Landscape</span>
+                </div>
+
+                <div id="container">
+                    <div class="certificate">
+                        <p class="cert-kicker">Certificate of achievement</p>
+                        <h1>Well done!</h1>
+                        <img class="congrats" src="cong.png" alt="">
+                        <p class="recipient-label">This certificate is awarded to</p>
+                        <h2 id="p1">Your Name</h2>
+                        <p class="award-text">
+                            for successfully completing the Give Exam arithmetic assessment
+                            and demonstrating strong problem-solving skills.
+                        </p>
+                        <div class="award-details">
+                            <div class="detail">
+                                <span>Score</span>
+                                <strong id="h12">Pending</strong>
+                            </div>
+                            <div class="detail">
+                                <span>Issued</span>
+                                <strong id="h14">Current date</strong>
+                            </div>
+                        </div>
+                        <div class="certificate-footer">
+                            <img src="qrcode.png" alt="QR code">
+                            <div>
+                                <span>Verified by</span>
+                                <strong>Give Exam</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
     <script type="text/javascript">
-        document.addEventListener('contextmenu', event => event.preventDefault());//this will disable left click
-        function fun2()
-        { 
-            var a=document.getElementById("inp1").value;
-            var b=document.getElementById("inp2").value;
-            if (a=='' || b=='')
-            {
-                alert("please provide all field with correct thing");
-            }
-            else
-            {
-            alert("successfully submitted");
-            document.getElementById("p1").innerHTML=a;
-            let current = new Date();
-            let cDate = current.getFullYear() + '-' + (current.getMonth() + 1) + '-' + current.getDate();
-            let cTime = current.getHours() + ":" + current.getMinutes() + ":" + current.getSeconds();
-            let dateTime ="Date: " +cDate + ' ' +"Time: " +cTime;
-            document.getElementById("h14").innerHTML=dateTime;
-            if(b=='g5')
-            {
-                document.getElementById("h12").innerHTML="50%";
-            }
-             else if(b=='h111')
-            {
-                document.getElementById("h12").innerHTML="60%";
-            }
-            else if(b=='ao1')
-            {
-                document.getElementById("h12").innerHTML="70%";
-            }
-           else if(b=='a31')
-            {
-                document.getElementById("h12").innerHTML="80%";
-            }
-            else if(b=='m05')
-            {
-                document.getElementById("h12").innerHTML="90%";
-            }
-            else if (b=="ki3")
-            {
-                document.getElementById("h12").innerHTML="100%"+" you are brilliant";
-            }
-             else
-             {
-                alert("please provide correct code.Stil you can download.but with out score it is not valid.");
-                document.getElementById("h12").innerHTML="This certificate is not valid.Because no score is there.";
+        document.addEventListener("contextmenu", event => event.preventDefault());
 
-             }
-            // generate speech from text
+        function fun2() {
+            var name = document.getElementById("inp1").value.trim();
+            var code = document.getElementById("inp2").value.trim().toLowerCase();
 
-            if ('speechSynthesis' in window) { 
-            let working = new SpeechSynthesisUtterance("congratulation "+a); 
-            window.speechSynthesis.speak(working); 
-            } 
-            else{ 
-            alert("Browser doesnot support voice method");
-            } 
-            document.getElementById("btn1").disabled = false;
-            document.getElementById("btn1").style.backgroundColor ="black";
-            document.getElementById("btn1").style.cursor ="pointer";
+            if (name === "" || code === "") {
+                alert("Please provide both your name and certificate code.");
+                return;
+            }
+
+            document.getElementById("p1").innerHTML = name;
+
+            var current = new Date();
+            var dateTime = "Date: " + current.getFullYear() + "-" +
+                String(current.getMonth() + 1).padStart(2, "0") + "-" +
+                String(current.getDate()).padStart(2, "0") + " · " +
+                String(current.getHours()).padStart(2, "0") + ":" +
+                String(current.getMinutes()).padStart(2, "0");
+            document.getElementById("h14").innerHTML = dateTime;
+
+            var scoreMap = {
+                g5: "50%",
+                h111: "60%",
+                ao1: "70%",
+                a31: "80%",
+                m05: "90%",
+                ki3: "100% — Brilliant!"
+            };
+
+            var score = scoreMap[code];
+            if (score) {
+                document.getElementById("h12").innerHTML = score;
+                alert("Certificate generated successfully.");
+            } else {
+                document.getElementById("h12").innerHTML = "Invalid code";
+                alert("Please provide a valid certificate code.");
+            }
+
+            if ("speechSynthesis" in window) {
+                var working = new SpeechSynthesisUtterance("Congratulations " + name);
+                window.speechSynthesis.speak(working);
+            }
+
+            document.getElementById("download-btn").disabled = false;
         }
-    }
 
-    function fun1(paravalue)
-    {
-        var backup=document.body.innerHTML;
-        var divcontent=document.getElementById(paravalue).innerHTML;
-        document.body.innerHTML=divcontent;
-        window.print();
-        document.body.innerHTML=backup;
-    }
+        function fun1(paravalue) {
+            var printContent = document.getElementById(paravalue).cloneNode(true);
+            var printFrame = document.createElement("iframe");
+            printFrame.style.position = "fixed";
+            printFrame.style.right = "0";
+            printFrame.style.bottom = "0";
+            printFrame.style.width = "0";
+            printFrame.style.height = "0";
+            printFrame.style.border = "0";
+            document.body.appendChild(printFrame);
+
+            var frameDocument = printFrame.contentDocument;
+            frameDocument.open();
+            frameDocument.write("<!DOCTYPE html><html><head><title>Certificate</title>");
+            frameDocument.write("<style>");
+            frameDocument.write("html,body{margin:0;width:297mm;height:210mm;font-family:Arial,sans-serif;background:white}");
+            frameDocument.write("#container{box-sizing:border-box;width:277mm;height:190mm;border:1px solid #dcd9cb;padding:18px;background:#fffdf7}");
+            frameDocument.write(".certificate{box-sizing:border-box;position:relative;height:100%;border:2px solid #d5b66d;padding:20mm;text-align:center;background:#fffdf7}");
+            frameDocument.write(".cert-kicker{margin:0 0 8px;color:#c99532;font-size:13px;font-weight:800;letter-spacing:3px;text-transform:uppercase}");
+            frameDocument.write(".certificate h1{margin:0;font-family:Georgia,serif;font-size:48px}");
+            frameDocument.write(".congrats{width:72px;height:72px;margin:10px auto 4px}");
+            frameDocument.write(".recipient-label{margin:2px 0;color:#6d7588;font-size:12px;font-weight:800;text-transform:uppercase}");
+            frameDocument.write("#p1{margin:2px 0 8px;color:#5044bc;font-family:Georgia,serif;font-size:40px}");
+            frameDocument.write(".award-text{max-width:620px;margin:0 auto;color:#5d6474;font-size:12px;line-height:1.55}");
+            frameDocument.write(".award-details{display:flex;justify-content:center;gap:24px;margin-top:18px}");
+            frameDocument.write(".detail{min-width:180px;border-top:1px solid #d9d6c9;padding-top:7px}");
+            frameDocument.write(".detail span,.detail strong{display:block}");
+            frameDocument.write(".detail span{color:#6d7588;font-size:10px;font-weight:800;text-transform:uppercase}");
+            frameDocument.write(".detail strong{margin-top:4px;color:#172033;font-size:13px}");
+            frameDocument.write(".certificate-footer{position:absolute;right:44px;bottom:34px;display:flex;align-items:center;gap:8px;text-align:left}");
+            frameDocument.write(".certificate-footer img{width:78px;height:78px}");
+            frameDocument.write(".certificate-footer span{display:block;color:#6d7588;font-size:10px}");
+            frameDocument.write(".certificate-footer strong{display:block;margin-top:3px;color:#5044bc;font-size:12px}");
+            frameDocument.write("</style></head><body>");
+            frameDocument.write(printContent.outerHTML);
+            frameDocument.write("</body></html>");
+            frameDocument.close();
+
+            printFrame.onload = function() {
+                printFrame.contentWindow.focus();
+                printFrame.contentWindow.print();
+                setTimeout(function() {
+                    document.body.removeChild(printFrame);
+                }, 1000);
+            };
+        }
     </script>
 </body>
 </html>
